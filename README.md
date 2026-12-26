@@ -18,3 +18,12 @@ make
 emu2 sect.com < examples/hello.sect > hello.com
 emu2 hello.com
 ```
+
+## 使い方(Windows)
+
+```
+msdos sect.com < examples/hello.sect > hello.com
+msdos hello.com
+```
+
+Windowsでは未確認。
