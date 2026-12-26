@@ -11,3 +11,10 @@ NASMと、DOSエミュレータ(Linuxはemu2、WindowsはMS-DOS Player)。
 ```
 make
 ```
+
+## 使い方(Linux)
+
+```
+emu2 sect.com < examples/hello.sect > hello.com
+emu2 hello.com
+```
