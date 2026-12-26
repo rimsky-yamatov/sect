@@ -15,6 +15,13 @@ dispatch:
         je finish
         cmp al, ' '
         jbe next
+        cmp al, '#'
+        jne .nc
+.skip:  call rt_getc
+        cmp al, 10
+        ja .skip
+        jmp dispatch
+.nc:
 
 finish: mov al, 0xC3        ; ret
         stosb
