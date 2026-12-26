@@ -3,6 +3,7 @@
         cpu 8086
         org 0x100
 OUTB    equ 0x1000      ; output buffer
+VARS    equ 0xF000      ; variables a-z
 
 start:  cld
         mov si, rt
@@ -22,6 +23,13 @@ dispatch:
         ja .skip
         jmp dispatch
 .nc:
+        cmp al, 'a'
+        jb .notvar
+        cmp al, 'z'
+        ja .notvar
+.value: call operand
+        jmp dispatch
+.notvar:
 
 finish: mov al, 0xC3        ; ret
         stosb
@@ -31,6 +39,28 @@ finish: mov al, 0xC3        ; ret
         mov bx, 1
         mov ah, 0x40
         int 0x21
+        ret
+
+; AL = first char, BL = target (0:AX 1:BX)
+; returns AL = next unread char
+operand:
+        cmp al, 'a'
+        jb .num
+        push ax
+        mov al, 0xA1        ; mov ax, [var]
+        stosb
+        pop ax
+        call varaddr
+        jmp rt_getc
+.num:
+
+varaddr:            ; emit address of var AL
+        call slot
+        stosw
+        ret
+slot:               ; AX = VARS + 2*(AL-'a')
+        add ax, ax
+        add ax, VARS-2*'a'
         ret
 ; runtime: copied into every output program
 rt:     jmp short rt_end
