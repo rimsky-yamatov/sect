@@ -5,3 +5,6 @@ sect.com: src/sect.asm
 
 test: sect.com
 	tests/run.sh $(EMU)
+
+size: sect.com
+	@test $$(wc -c < sect.com) -le 512 && wc -c sect.com
