@@ -104,6 +104,13 @@ dispatch:
         stosw
         jmp .patch
 .n9:
+        cmp al, '@'
+        jne .n10
+        mov si, peek_code
+        mov cx, 6
+        rep movsb
+        jmp next
+.n10:
 .binop:
         mov si, optab
         mov bh, al          ; operator
@@ -222,6 +229,11 @@ rt_getc:            ; AX = byte, 0 at EOF
         pop ax
         ret
 rt_end:
+
+peek_code:          ; @
+        mov bx, ax
+        mov al, [bx]
+        xor ah, ah
 
 ; operator table: char, length, code
 optab:
