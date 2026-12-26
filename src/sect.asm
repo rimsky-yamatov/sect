@@ -111,6 +111,16 @@ dispatch:
         rep movsb
         jmp next
 .n10:
+        cmp al, '!'
+        jne .n11
+        mov ax, 0x1E8B      ; mov bx, [var]
+        stosw
+        call rt_getc
+        call varaddr
+        mov ax, 0x0788      ; mov [bx], al
+        stosw
+        jmp next
+.n11:
 .binop:
         mov si, optab
         mov bh, al          ; operator
