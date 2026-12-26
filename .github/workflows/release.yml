@@ -1,0 +1,30 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nasm
+          git clone https://github.com/dmsc/emu2 /tmp/emu2
+          git -C /tmp/emu2 checkout 9d8698d06e67359bc8b230c2d19d5b1503e60819
+          make -C /tmp/emu2
+      - name: Build
+        run: make
+      - name: Check size
+        run: make size
+      - name: Test
+        run: make test EMU=/tmp/emu2/emu2
+      - name: Package
+        run: zip -r "sect-$GITHUB_REF_NAME.zip" sect.com examples README.md LICENSE
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" sect.com "sect-$GITHUB_REF_NAME.zip" --title "Sect $GITHUB_REF_NAME" --notes-file CHANGELOG.md --verify-tag
