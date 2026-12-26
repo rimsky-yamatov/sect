@@ -37,3 +37,7 @@ make test
 ## サイズ
 
 `sect.com`は507バイト。
+
+## 仕様
+
+[docs/spec.md](docs/spec.md)
