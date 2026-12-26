@@ -37,6 +37,14 @@ dispatch:
 .value: call operand
         jmp dispatch
 .notvar:
+        cmp al, '='
+        jne .n1
+        mov al, 0xA3        ; mov [var], ax
+        stosb
+        call rt_getc
+        call varaddr
+        jmp next
+.n1:
 
 finish: mov al, 0xC3        ; ret
         stosb
