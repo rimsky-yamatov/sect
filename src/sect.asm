@@ -136,6 +136,15 @@ dispatch:
         stosb
         jmp .close
 .n13:
+        cmp al, 'A'
+        jb .binop
+        cmp al, 'Z'
+        ja .binop
+        call slot
+        xchg ax, bx
+        mov ax, [bx]
+        call emitcall
+        jmp next
 .binop:
         mov si, optab
         mov bh, al          ; operator
