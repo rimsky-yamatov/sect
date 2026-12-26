@@ -13,6 +13,8 @@ next:   call rt_getc
 dispatch:
         cmp al, 0
         je finish
+        cmp al, ' '
+        jbe next
 
 finish: mov al, 0xC3        ; ret
         stosb
