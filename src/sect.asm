@@ -57,6 +57,34 @@ dispatch:
         call emitcall
         jmp next
 .n3:
+.binop:
+        mov si, optab
+        mov bh, al          ; operator
+.find:  lodsw               ; AL = char, AH = len
+        test al, al
+        je next             ; unknown: ignore
+        mov cl, ah
+        mov ch, 0
+        cmp al, bh
+        je .found
+        add si, cx
+        jmp .find
+.found: push cx
+.sp:    call rt_getc
+        cmp al, ' '
+        je .sp
+        push ax
+        mov al, 0x93        ; xchg ax, bx
+        stosb
+        pop ax
+        call operand
+        xchg ax, dx         ; keep next char
+        mov al, 0x93        ; xchg ax, bx
+        stosb
+        pop cx
+        rep movsb
+        xchg ax, dx
+        jmp dispatch
 
 finish: mov al, 0xC3        ; ret
         stosb
@@ -147,3 +175,9 @@ rt_getc:            ; AX = byte, 0 at EOF
         pop ax
         ret
 rt_end:
+
+; operator table: char, length, code
+optab:
+        db '+',2, 0x01,0xD8
+        db '-',2, 0x29,0xD8
+        db 0
