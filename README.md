@@ -27,3 +27,9 @@ msdos hello.com
 ```
 
 Windowsでは未確認。
+
+## テスト
+
+```
+make test
+```
