@@ -23,6 +23,11 @@ dispatch:
         ja .skip
         jmp dispatch
 .nc:
+        cmp al, '0'
+        jb .notdig
+        cmp al, '9'
+        jbe .value
+.notdig:
         cmp al, 'a'
         jb .notvar
         cmp al, 'z'
@@ -53,6 +58,28 @@ operand:
         call varaddr
         jmp rt_getc
 .num:
+        xor bp, bp
+.d:     sub al, '0'
+        xchg ax, bp
+        mov cx, 10
+        mul cx
+        add bp, ax
+        call rt_getc
+        cmp al, '0'
+        jb .end
+        cmp al, '9'
+        jbe .d
+.end:   push ax
+        call emitimm
+        pop ax
+        ret
+
+emitimm:            ; mov ax/bx, bp
+        mov al, 0xB8
+        stosb
+        xchg ax, bp
+        stosw
+        ret
 
 varaddr:            ; emit address of var AL
         call slot
