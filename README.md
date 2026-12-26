@@ -33,3 +33,7 @@ Windowsでは未確認。
 ```
 make test
 ```
+
+## サイズ
+
+`sect.com`は507バイト。
