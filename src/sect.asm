@@ -274,4 +274,5 @@ peek_code:          ; @
 optab:
         db '+',2, 0x01,0xD8
         db '-',2, 0x29,0xD8
+        db '*',2, 0xF7,0xE3
         db 0
