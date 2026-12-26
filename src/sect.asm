@@ -23,6 +23,8 @@ dispatch:
         ja .skip
         jmp dispatch
 .nc:
+        cmp al, 0x27
+        je .value
         cmp al, '0'
         jb .notdig
         cmp al, '9'
@@ -49,6 +51,13 @@ finish: mov al, 0xC3        ; ret
 ; AL = first char, BL = target (0:AX 1:BX)
 ; returns AL = next unread char
 operand:
+        cmp al, 0x27
+        jne .nq
+        call rt_getc
+        xchg ax, bp
+        call emitimm
+        jmp rt_getc
+.nq:
         cmp al, 'a'
         jb .num
         push ax
