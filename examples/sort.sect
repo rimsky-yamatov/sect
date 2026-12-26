@@ -1,0 +1,1 @@
+32768=p [,=c: c!p p+1=p] p=e 32768=i [i<e: i+1=j [j<e: i@=a j@=b a>b{b!i a!j} j+1=j] i+1=i] 32768=i [i<e: i@. i+1=i]
