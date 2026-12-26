@@ -41,3 +41,7 @@ make test
 ## 仕様
 
 [docs/spec.md](docs/spec.md)
+
+## 例
+
+[examples/](examples/)
