@@ -95,6 +95,15 @@ dispatch:
         mov [si], ax
         jmp next
 .n8:
+        cmp al, '\'
+        jne .n9
+        pop si
+        mov al, 0xE9
+        stosb
+        push di
+        stosw
+        jmp .patch
+.n9:
 .binop:
         mov si, optab
         mov bh, al          ; operator
