@@ -57,6 +57,44 @@ dispatch:
         call emitcall
         jmp next
 .n3:
+        cmp al, '['
+        jne .n5
+        push di             ; loop start
+        jmp next
+.n5:
+        cmp al, ':'
+        je .cond
+        cmp al, '{'
+        jne .n6
+.cond:  mov ax, 0xC085      ; test ax, ax
+        stosw
+        mov ax, 0x0375      ; jnz +3
+        stosw
+.fwd:   mov al, 0xE9
+        stosb
+        push di
+        stosw
+        jmp next
+.n6:
+        cmp al, ']'
+        jne .n7
+        pop si              ; exit placeholder
+        pop cx              ; loop start
+        mov al, 0xE9
+        stosb
+        xchg ax, cx
+        call emitrel
+        jmp .patch
+.n7:
+        cmp al, '}'
+        jne .n8
+.close: pop si
+.patch: mov ax, di          ; [si] -> here
+        sub ax, si
+        sub ax, 2
+        mov [si], ax
+        jmp next
+.n8:
 .binop:
         mov si, optab
         mov bh, al          ; operator
