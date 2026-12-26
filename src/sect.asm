@@ -4,6 +4,7 @@
         org 0x100
 OUTB    equ 0x1000      ; output buffer
 VARS    equ 0xF000      ; variables a-z
+PUTC    equ OUTB+rt_putc-rt
 
 start:  cld
         mov si, rt
@@ -45,6 +46,14 @@ dispatch:
         call varaddr
         jmp next
 .n1:
+        mov bx, PUTC
+        cmp al, '.'
+        je .io
+        jne .n3
+.io:    xchg ax, bx
+        call emitcall
+        jmp next
+.n3:
 
 finish: mov al, 0xC3        ; ret
         stosb
@@ -106,8 +115,24 @@ slot:               ; AX = VARS + 2*(AL-'a')
         add ax, ax
         add ax, VARS-2*'a'
         ret
+
+emitcall:           ; AX = target in buffer
+        push ax
+        mov al, 0xE8
+        stosb
+        pop ax
+emitrel:
+        sub ax, di
+        sub ax, 2
+        stosw
+        ret
 ; runtime: copied into every output program
 rt:     jmp short rt_end
+rt_putc:
+        mov dl, al
+        mov ah, 2
+        int 0x21
+        ret
 rt_getc:            ; AX = byte, 0 at EOF
         xor ax, ax
         push ax             ; buffer on stack
