@@ -9,7 +9,20 @@ start:  cld
         mov di, OUTB
         mov cx, rt_end-rt
         rep movsb
+next:   call rt_getc
+dispatch:
+        cmp al, 0
+        je finish
 
+finish: mov al, 0xC3        ; ret
+        stosb
+        mov dx, OUTB
+        mov cx, di
+        sub cx, dx
+        mov bx, 1
+        mov ah, 0x40
+        int 0x21
+        ret
 ; runtime: copied into every output program
 rt:     jmp short rt_end
 rt_getc:            ; AX = byte, 0 at EOF
