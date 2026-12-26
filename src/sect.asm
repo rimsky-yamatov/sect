@@ -121,6 +121,15 @@ dispatch:
         stosw
         jmp next
 .n11:
+        cmp al, '('
+        jne .n12
+        call rt_getc
+        call slot
+        xchg ax, bx
+        lea ax, [di+3]
+        mov [bx], ax
+        jmp .fwd
+.n12:
 .binop:
         mov si, optab
         mov bh, al          ; operator
@@ -221,6 +230,7 @@ emitrel:
         sub ax, 2
         stosw
         ret
+
 ; runtime: copied into every output program
 rt:     jmp short rt_end
 rt_putc:
