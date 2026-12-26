@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>言語仕様 | Sect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">概要</a><a href="spec.html" aria-current=page>言語仕様</a><a href="internals.html">内部構造</a><a href="https://github.com/rimsky-yamatov/sect">GitHub</a></nav>
+<main>
+<h1>言語仕様</h1>
+<h2>値</h2>
+<p>符号なし16bit。演算は65536で折り返す。</p>
+<h2>変数</h2>
+<p><code>a</code>〜<code>z</code>の26個。すべて共通で、初期値は不定。</p>
+<h2>区切り</h2>
+<p>空白と改行は区切り。未知の文字は無視する。</p>
+<h2>コメント</h2>
+<p><code>#</code>から行末まで。</p>
+<h2>定数</h2>
+<p>10進数と、文字コードを表す<code>'A</code>。</p>
+<h2>代入</h2>
+<p><code>=x</code>で現在の値を保存する。</p>
+<h2>演算順序</h2>
+<p>左から順に計算する。<code>2+3*4</code>は20。</p>
+<h2>演算子</h2>
+<p><code>+ - * / % &amp; | ^</code>。右側は数値・変数・文字定数だけ。</p>
+<h2>比較</h2>
+<p><code>&lt; &gt; ?</code>(<code>?</code>は等しい)。結果は1か0。</p>
+<h2>条件分岐</h2>
+<p><code>{ A }</code>と<code>{ A \ B }</code>。直前の値が0以外ならAを実行する。</p>
+<h2>繰り返し</h2>
+<p><code>[ 条件 : 本体 ]</code>。</p>
+<h2>関数</h2>
+<p><code>(F … )</code>で定義し、<code>F</code>で呼ぶ。名前はA〜Z。引数はなく、再帰呼び出しはできる。</p>
+<h2>入出力</h2>
+<p><code>.</code>は1文字出力(実行後の値は保証しない)。<code>,</code>は1文字入力で、終端は0。</p>
+<h2>メモリ</h2>
+<p><code>@</code>は現在の値を番地として1バイト読む。<code>!p</code>は番地pへ書く。配列には<code>0x8000</code>以降を使う。</p>
+<h2>エラー</h2>
+<p>検査しない。閉じ忘れや0除算の動作は保証しない。</p>
+<h2>未対応</h2>
+<p>文字列リテラル<code>"…"</code>は512バイトに収めるため外した。</p>
+<h2>制限: 右辺の位置</h2>
+<p>演算子と右辺の間に置けるのは空白だけ。改行、タブ、コメントは置けない。</p>
+</main>
+</body>
+</html>
