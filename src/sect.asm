@@ -130,6 +130,12 @@ dispatch:
         mov [bx], ax
         jmp .fwd
 .n12:
+        cmp al, ')'
+        jne .n13
+        mov al, 0xC3        ; ret
+        stosb
+        jmp .close
+.n13:
 .binop:
         mov si, optab
         mov bh, al          ; operator
