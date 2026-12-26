@@ -5,6 +5,7 @@
 OUTB    equ 0x1000      ; output buffer
 VARS    equ 0xF000      ; variables a-z
 PUTC    equ OUTB+rt_putc-rt
+GETC    equ OUTB+rt_getc-rt
 
 start:  cld
         mov si, rt
@@ -49,6 +50,8 @@ dispatch:
         mov bx, PUTC
         cmp al, '.'
         je .io
+        mov bx, GETC
+        cmp al, ','
         jne .n3
 .io:    xchg ax, bx
         call emitcall
