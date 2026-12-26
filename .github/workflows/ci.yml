@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nasm
+          git clone https://github.com/dmsc/emu2 /tmp/emu2
+          git -C /tmp/emu2 checkout 9d8698d06e67359bc8b230c2d19d5b1503e60819
+          make -C /tmp/emu2
+      - name: Build
+        run: make
+      - name: Check size
+        run: make size
+      - name: Test
+        run: make test EMU=/tmp/emu2/emu2
