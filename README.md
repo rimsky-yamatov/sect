@@ -5,3 +5,9 @@
 ## 必要なもの
 
 NASMと、DOSエミュレータ(Linuxはemu2、WindowsはMS-DOS Player)。
+
+## ビルド
+
+```
+make
+```
