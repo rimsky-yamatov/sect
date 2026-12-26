@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内部構造 | Sect</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">概要</a><a href="spec.html">言語仕様</a><a href="internals.html" aria-current=page>内部構造</a><a href="https://github.com/rimsky-yamatov/sect">GitHub</a></nav>
+<main>
+<h1>内部構造</h1>
+<h2>出力形式</h2>
+<p>先頭にランタイム(出力・入力)を置き、その後ろに変換した機械語を並べて、最後に<code>ret</code>を付ける。</p>
+<h2>1パス</h2>
+<p>1文字ずつ読み、すぐに機械語を書く。構文木は作らない。</p>
+<h2>メモリ配置</h2>
+<p>コンパイラの出力バッファは<code>0x1000</code>、変数は<code>0xF000</code>〜。関数表は<code>0xEFC0</code>付近。</p>
+<h2>ジャンプの後埋め</h2>
+<p>飛び先の位置をCPUスタックに積み、閉じ記号で埋める。</p>
+<h2>二項演算</h2>
+<p><code>xchg ax,bx</code>で挟んで右辺を読み、左をAX、右をBXにする。</p>
+<h2>入力</h2>
+<p>スタックの1語をバッファにしてDOSの<code>3Fh</code>で読む。終端は0になる。</p>
+<h2>大きさの制限</h2>
+<p>出力の大きさは検査しない。大きいプログラムは変数領域を壊すおそれがある。</p>
+</main>
+</body>
+</html>
